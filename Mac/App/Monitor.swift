@@ -107,6 +107,8 @@ final class Monitor: NSObject, ObservableObject {
                 gaveUp = true
                 return nil
             }
+            // Also what macOS answers until someone allows local network access, so notice that soon.
+            if (error as? URLError)?.code == .notConnectedToInternet { return 10 }
         }
         return panelOpen ? 5 : overview?.busy == true ? 15 : 60
     }

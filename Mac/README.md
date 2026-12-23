@@ -28,7 +28,7 @@ Needs macOS 14 or newer, Xcode, and [XcodeGen](https://github.com/yonaskolb/Xcod
 ./scripts/build.sh --install
 ```
 
-Click the icon, then type your server's address (`tower` means `http://tower:8484`) and your Soteria password. macOS asks once whether Soteria may use the local network and send notifications.
+Click the icon, then type your server's address (`tower` means `http://tower:8484`) and your Soteria password. macOS asks whether Soteria may use the local network and send notifications. Allow both. If the icon stays faded, turn Soteria on in System Settings > Privacy & Security > Local Network.
 
 To build with another Apple developer account, change `DEVELOPMENT_TEAM` in `project.yml`.
 
