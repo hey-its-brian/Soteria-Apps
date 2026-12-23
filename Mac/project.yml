@@ -1,0 +1,69 @@
+name: Soteria
+options:
+  bundleIdPrefix: com.heyitsbrian
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: L6X8U2TQ6F
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  Soteria:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: [Fonts]
+      - path: App/Fonts
+        type: folder
+    entitlements:
+      path: App/Soteria.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Soteria
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: Copyright 2026 Brian Meyer
+        ATSApplicationFontsPath: Fonts
+        NSLocalNetworkUsageDescription: Soteria reads backup status from the Soteria server on your network.
+        # Soteria serves plain HTTP on the home network, at whatever address you type in.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsbrian.soteria
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:  # its own settings and Keychain entry, apart from the installed app
+          PRODUCT_BUNDLE_IDENTIFIER: com.heyitsbrian.soteria.debug
+  # Compiles the app's code directly, so running the tests never launches the app.
+  SoteriaTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - path: App
+        excludes: [SoteriaApp.swift, Assets.xcassets, Fonts, Info.plist, Soteria.entitlements]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsbrian.soteria.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Soteria:
+    build:
+      targets:
+        Soteria: all
+        SoteriaTests: [test]
+    test:
+      targets: [SoteriaTests]
